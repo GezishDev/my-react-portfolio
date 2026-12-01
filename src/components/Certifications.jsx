@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FiExternalLink, FiChevronDown, FiChevronUp, FiAward, FiCheckCircle, FiShield } from "react-icons/fi";
+import { FiExternalLink, FiChevronDown, FiChevronUp, FiAward, FiCheckCircle, FiShield, FiMapPin, FiUsers, FiLayers } from "react-icons/fi";
+import { FaTrophy } from "react-icons/fa";
 import { useTranslation } from "../context/LanguageContext";
 import "../styles/Certifications.css";
 
@@ -124,6 +125,50 @@ const Certifications = () => {
           <h2 className="section-title">{t("certs.title")}</h2>
           <p className="section-description">{t("certs.description")}</p>
         </header>
+
+        {/* Hackathon Achievement Highlight Card */}
+        <article className="achievement-feature-card card" aria-label="Cursor AI Hackathon 2026 Winner">
+          <div className="achievement-feature-glow" aria-hidden="true" />
+          <div className="achievement-feature-content">
+            <div className="achievement-trophy-box" aria-hidden="true">
+              <FaTrophy className="achievement-trophy-icon" />
+            </div>
+
+            <div className="achievement-feature-body">
+              <div className="achievement-meta-header">
+                <span className="status-chip achievement-winner-chip">
+                  <span className="status-dot" />
+                  {t("certs.achievement_badge")}
+                </span>
+                <span className="achievement-eyebrow-tag">
+                  {t("certs.achievement_eyebrow")}
+                </span>
+              </div>
+
+              <h3 className="achievement-event-title">
+                {t("certs.achievement_event")}
+              </h3>
+
+              <div className="achievement-details-grid">
+                <div className="achievement-detail-item">
+                  <FiMapPin aria-hidden="true" className="achievement-detail-icon" />
+                  <span className="achievement-detail-label">{t("certs.achievement_location_label")}:</span>
+                  <span className="achievement-detail-value">{t("certs.achievement_location")}</span>
+                </div>
+                <div className="achievement-detail-item">
+                  <FiUsers aria-hidden="true" className="achievement-detail-icon" />
+                  <span className="achievement-detail-label">{t("certs.achievement_team_label")}:</span>
+                  <span className="achievement-detail-value">{t("certs.achievement_team")}</span>
+                </div>
+                <div className="achievement-detail-item">
+                  <FiLayers aria-hidden="true" className="achievement-detail-icon" />
+                  <span className="achievement-detail-label">{t("certs.achievement_project_label")}:</span>
+                  <span className="achievement-detail-value achievement-project-name">{t("certs.achievement_project")}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
 
         {/* Official Credly Verification Banner Card */}
         <div className="credly-banner-card card">
