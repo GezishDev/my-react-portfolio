@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { FiExternalLink, FiChevronDown, FiChevronUp, FiAward, FiCheckCircle, FiShield, FiMapPin, FiUsers, FiLayers } from "react-icons/fi";
+import { useState, useEffect } from "react";
+import { FiExternalLink, FiChevronDown, FiChevronUp, FiAward, FiCheckCircle, FiShield, FiMapPin, FiUsers, FiLayers, FiEye, FiMinus, FiMaximize2, FiX, FiDownload } from "react-icons/fi";
 import { FaTrophy } from "react-icons/fa";
 import { useTranslation } from "../context/LanguageContext";
 import "../styles/Certifications.css";
@@ -113,6 +113,31 @@ const verifiedCoursework = [
 const Certifications = () => {
   const { t } = useTranslation();
   const [showAll, setShowAll] = useState(false);
+  const [certModalState, setCertModalState] = useState("closed"); // "closed" | "open" | "minimized"
+
+  const openCertModal = () => setCertModalState("open");
+  const minimizeCertModal = () => setCertModalState("minimized");
+  const closeCertModal = () => setCertModalState("closed");
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && certModalState === "open") {
+        setCertModalState("closed");
+      }
+    };
+
+    if (certModalState === "open") {
+      window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [certModalState]);
 
   const featuredList = verifiedCoursework.filter((item) => item.featured);
   const remainingList = verifiedCoursework.filter((item) => !item.featured);
@@ -127,45 +152,59 @@ const Certifications = () => {
         </header>
 
         {/* Hackathon Achievement Highlight Card */}
-        <article className="achievement-feature-card card" aria-label="Cursor AI Hackathon 2026 Winner">
+        <article className="achievement-feature-card card" aria-label="Cursor AI Hackathon 2026--Winner">
           <div className="achievement-feature-glow" aria-hidden="true" />
           <div className="achievement-feature-content">
-            <div className="achievement-trophy-box" aria-hidden="true">
-              <FaTrophy className="achievement-trophy-icon" />
+            <div className="achievement-main-group">
+              <div className="achievement-trophy-box" aria-hidden="true">
+                <FaTrophy className="achievement-trophy-icon" />
+              </div>
+
+              <div className="achievement-feature-body">
+                <div className="achievement-meta-header">
+                  <span className="status-chip achievement-winner-chip">
+                    <span className="status-dot" />
+                    {t("certs.achievement_badge")}
+                  </span>
+                  <span className="achievement-eyebrow-tag">
+                    {t("certs.achievement_eyebrow")}
+                  </span>
+                </div>
+
+                <h3 className="achievement-event-title">
+                  {t("certs.achievement_event")}
+                </h3>
+
+                <div className="achievement-details-grid">
+                  <div className="achievement-detail-item">
+                    <FiMapPin aria-hidden="true" className="achievement-detail-icon" />
+                    <span className="achievement-detail-label">{t("certs.achievement_location_label")}:</span>
+                    <span className="achievement-detail-value">{t("certs.achievement_location")}</span>
+                  </div>
+                  <div className="achievement-detail-item">
+                    <FiUsers aria-hidden="true" className="achievement-detail-icon" />
+                    <span className="achievement-detail-label">{t("certs.achievement_team_label")}:</span>
+                    <span className="achievement-detail-value">{t("certs.achievement_team")}</span>
+                  </div>
+                  <div className="achievement-detail-item">
+                    <FiLayers aria-hidden="true" className="achievement-detail-icon" />
+                    <span className="achievement-detail-label">{t("certs.achievement_project_label")}:</span>
+                    <span className="achievement-detail-value achievement-project-name">{t("certs.achievement_project")}</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="achievement-feature-body">
-              <div className="achievement-meta-header">
-                <span className="status-chip achievement-winner-chip">
-                  <span className="status-dot" />
-                  {t("certs.achievement_badge")}
-                </span>
-                <span className="achievement-eyebrow-tag">
-                  {t("certs.achievement_eyebrow")}
-                </span>
-              </div>
-
-              <h3 className="achievement-event-title">
-                {t("certs.achievement_event")}
-              </h3>
-
-              <div className="achievement-details-grid">
-                <div className="achievement-detail-item">
-                  <FiMapPin aria-hidden="true" className="achievement-detail-icon" />
-                  <span className="achievement-detail-label">{t("certs.achievement_location_label")}:</span>
-                  <span className="achievement-detail-value">{t("certs.achievement_location")}</span>
-                </div>
-                <div className="achievement-detail-item">
-                  <FiUsers aria-hidden="true" className="achievement-detail-icon" />
-                  <span className="achievement-detail-label">{t("certs.achievement_team_label")}:</span>
-                  <span className="achievement-detail-value">{t("certs.achievement_team")}</span>
-                </div>
-                <div className="achievement-detail-item">
-                  <FiLayers aria-hidden="true" className="achievement-detail-icon" />
-                  <span className="achievement-detail-label">{t("certs.achievement_project_label")}:</span>
-                  <span className="achievement-detail-value achievement-project-name">{t("certs.achievement_project")}</span>
-                </div>
-              </div>
+            <div className="achievement-cta-group">
+              <button
+                type="button"
+                onClick={openCertModal}
+                className="btn btn-secondary achievement-cert-btn"
+                aria-label={`${t("certs.view_cert")} for ${t("certs.achievement_event")}`}
+              >
+                <FiEye aria-hidden="true" className="btn-icon-eye" />
+                <span>{t("certs.view_cert")}</span>
+              </button>
             </div>
           </div>
         </article>
@@ -357,6 +396,126 @@ const Certifications = () => {
           </div>
         )}
       </div>
+
+      {/* In-Page Certificate Popup Modal */}
+      {certModalState === "open" && (
+        <div
+          className="cert-modal-backdrop"
+          onClick={closeCertModal}
+          role="presentation"
+        >
+          <div
+            className="cert-modal-container"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cert-modal-title"
+          >
+            <div className="cert-modal-header">
+              <div className="cert-modal-meta">
+                <span className="status-chip achievement-winner-chip">
+                  <span className="status-dot" />
+                  {t("certs.achievement_badge")}
+                </span>
+                <h3 id="cert-modal-title" className="cert-modal-title">
+                  {t("certs.achievement_event")}
+                </h3>
+              </div>
+
+              <div className="cert-modal-window-controls">
+                <button
+                  type="button"
+                  className="cert-window-btn"
+                  onClick={minimizeCertModal}
+                  aria-label={t("certs.minimize_modal")}
+                  title={t("certs.minimize_modal")}
+                >
+                  <FiMinus aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="cert-window-btn cert-window-close-btn"
+                  onClick={closeCertModal}
+                  aria-label={t("certs.close_modal")}
+                  title={t("certs.close_modal")}
+                >
+                  <FiX aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="cert-modal-preview">
+              <img
+                src="/certs/cursor-ai-hackathon-2026-certificate.webp"
+                alt="Cursor Hackathon Jimma 2nd Place Certificate of Achievement presented to Gezahegn Abera"
+                className="cert-modal-img"
+              />
+            </div>
+
+            <div className="cert-modal-footer">
+              <button
+                type="button"
+                className="btn btn-secondary cert-modal-action-btn"
+                onClick={closeCertModal}
+              >
+                <span>{t("certs.close_modal")}</span>
+              </button>
+              <a
+                href="/certs/cursor-ai-hackathon-2026-certificate.pdf"
+                download="Gezahegn_Abera_Cursor_Hackathon_2026_Certificate.pdf"
+                className="btn btn-primary cert-modal-action-btn"
+              >
+                <FiDownload aria-hidden="true" />
+                <span>{t("certs.download_pdf")}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Minimized Floating Certificate Pill */}
+      {certModalState === "minimized" && (
+        <div
+          className="cert-minimized-dock"
+          role="region"
+          aria-label="Minimized certificate viewer"
+        >
+          <button
+            type="button"
+            className="cert-minimized-restore-area"
+            onClick={openCertModal}
+            aria-label={`${t("certs.restore_modal")}: ${t("certs.achievement_event")}`}
+          >
+            <span className="cert-minimized-icon" aria-hidden="true">
+              <FaTrophy />
+            </span>
+            <span className="cert-minimized-text">
+              <span className="cert-minimized-title">{t("certs.achievement_event")}</span>
+              <span className="cert-minimized-sub">{t("certs.achievement_badge")}</span>
+            </span>
+          </button>
+          <div className="cert-minimized-controls">
+            <button
+              type="button"
+              className="cert-window-btn"
+              onClick={openCertModal}
+              aria-label={t("certs.restore_modal")}
+              title={t("certs.restore_modal")}
+            >
+              <FiMaximize2 aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="cert-window-btn cert-window-close-btn"
+              onClick={closeCertModal}
+              aria-label={t("certs.close_modal")}
+              title={t("certs.close_modal")}
+            >
+              <FiX aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
