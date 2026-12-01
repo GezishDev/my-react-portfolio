@@ -315,7 +315,7 @@ const Hero = () => {
             <div className="hero-media-inner">
               <img
                 src={profileImg}
-                alt="Gezahegn Abera, Junior Full-Stack Developer"
+                alt="Gezahegn Abera, Senior Full-Stack Developer"
                 className="hero-avatar"
                 width="360"
                 height="420"
