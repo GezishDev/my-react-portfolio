@@ -30,9 +30,9 @@
 }
 
 .cat-title {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.25rem;
 }
@@ -74,8 +74,9 @@
 }
 
 .skill-name {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -152,7 +153,7 @@
 }
 
 .learning-item-name {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);

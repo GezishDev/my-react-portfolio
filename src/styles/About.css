@@ -88,9 +88,9 @@
 }
 
 .principle-title {
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -145,7 +145,7 @@
 }
 
 .caption-text {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);

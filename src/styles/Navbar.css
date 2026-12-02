@@ -73,9 +73,10 @@
 }
 
 .nav-link {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   font-weight: 500;
+  letter-spacing: 0.005em;
   color: var(--text-secondary);
   text-decoration: none;
   transition: color var(--transition-fast);
@@ -107,8 +108,8 @@
   border-radius: var(--radius-md);
   color: var(--text-primary);
   padding: 0.45rem 0.625rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -149,8 +150,9 @@
   padding: 0.45rem 0.625rem;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -311,7 +313,7 @@ body.light .mobile-drawer {
 .mobile-menu-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -362,7 +364,7 @@ body.light .mobile-drawer {
 .mobile-nav-num {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent-violet);
   margin-right: 0.75rem;
   opacity: 0.85;
@@ -370,7 +372,7 @@ body.light .mobile-drawer {
 }
 
 .mobile-nav-text {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1.0625rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -411,7 +413,7 @@ body.light .mobile-drawer {
 
 .mobile-nav-link.active .mobile-nav-text {
   color: var(--accent-violet);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .mobile-nav-link.active .mobile-nav-arrow {
@@ -439,7 +441,7 @@ body.light .mobile-drawer {
 .mobile-actions-label {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -464,10 +466,10 @@ body.light .mobile-drawer {
   padding: 0.75rem 1.125rem;
   min-height: 44px;
   border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   text-decoration: none;
   white-space: normal;
   text-align: center;

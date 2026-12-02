@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import {
   FiArrowRight,
   FiMail,
@@ -22,20 +22,60 @@ import { useTranslation } from "../context/LanguageContext";
 import profileImg from "../assets/profile.jpg";
 import "../styles/Hero.css";
 
-// Strictly verified technologies from portfolio facts
-const verifiedTechTags = [
-  "React",
-  "TypeScript",
-  "Next.js",
-  "FastAPI",
-  "PostgreSQL",
-  "Linux / Docker",
-];
-
 const Hero = () => {
   const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
   const cardRef = useRef(null);
+
+  const prefix = t("hero.headline_prefix");
+  const typed1 = t("hero.typed_1");
+  const typed2 = t("hero.typed_2");
+  const typed3 = t("hero.typed_3");
+  const typed4 = t("hero.typed_4");
+  const typed5 = t("hero.typed_5");
+
+  const phrases = useMemo(
+    () => [typed1, typed2, typed3, typed4, typed5],
+    [typed1, typed2, typed3, typed4, typed5]
+  );
+
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const activePhrase = phrases[phraseIndex % phrases.length] || "";
+  const clampedCharIndex = Math.min(charIndex, activePhrase.length);
+  const displayedText = prefersReducedMotion
+    ? phrases[0] || ""
+    : activePhrase.slice(0, clampedCharIndex);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !activePhrase) return;
+
+    let delay = 65;
+    if (!isDeleting && clampedCharIndex >= activePhrase.length) {
+      delay = 1650;
+    } else if (isDeleting && clampedCharIndex > 0) {
+      delay = 36;
+    } else if (isDeleting && clampedCharIndex === 0) {
+      delay = 320;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!isDeleting && clampedCharIndex < activePhrase.length) {
+        setCharIndex(clampedCharIndex + 1);
+      } else if (!isDeleting && clampedCharIndex >= activePhrase.length) {
+        setIsDeleting(true);
+      } else if (isDeleting && clampedCharIndex > 0) {
+        setCharIndex(clampedCharIndex - 1);
+      } else {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [prefersReducedMotion, activePhrase, clampedCharIndex, isDeleting, phrases.length]);
   const [canHover, setCanHover] = useState(() => {
     if (typeof window !== "undefined" && window.matchMedia) {
       return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -145,13 +185,21 @@ const Hero = () => {
             </span>
           </motion.div>
 
-          {/* Headline with Distinctive Styling and Immediate Readability */}
+          {/* Headline with Continuous Typewriter Animation */}
           <motion.h1 className="hero-headline" variants={itemVariants}>
-            <span className="headline-lead">{t("hero.headline_part1")} </span>
-            <span className="headline-accent-wrap">
-              <span className="headline-accent">{t("hero.headline_part2")}</span>
-              <span className="headline-accent-glow" aria-hidden="true">
-                {t("hero.headline_part2")}
+            <span className="sr-only">{`${prefix} ${phrases[0]}`}</span>
+            <span className="headline-visual" aria-hidden="true">
+              <span className="headline-lead">{prefix}</span>
+              <span className="headline-typed-slot">
+                {phrases.map((phrase, idx) => (
+                  <span key={idx} className="headline-typed-sizer">
+                    {phrase}
+                  </span>
+                ))}
+                <span className="headline-typed-live">
+                  <span className="headline-accent">{displayedText}</span>
+                  {!prefersReducedMotion && <span className="typewriter-cursor" />}
+                </span>
               </span>
             </span>
           </motion.h1>
@@ -185,21 +233,6 @@ const Hero = () => {
                 <span className="meta-label">{t("hero.meta_found_label")}</span>
               </div>
               <span className="meta-val">{t("hero.meta_found_val")}</span>
-            </div>
-          </motion.div>
-
-          {/* Verified Tooling Strip */}
-          <motion.div className="hero-tech-strip" variants={itemVariants}>
-            <span className="tech-strip-label">
-              <FiTerminal className="tech-strip-icon" aria-hidden="true" />
-              <span>STACK //</span>
-            </span>
-            <div className="tech-tags-list">
-              {verifiedTechTags.map((tech) => (
-                <span key={tech} className="tech-tag">
-                  {tech}
-                </span>
-              ))}
             </div>
           </motion.div>
 
@@ -315,7 +348,7 @@ const Hero = () => {
             <div className="hero-media-inner">
               <img
                 src={profileImg}
-                alt="Gezahegn Abera, Senior Full-Stack Developer"
+                alt="Gezahegn Abera, Full-Stack Developer"
                 className="hero-avatar"
                 width="360"
                 height="420"
@@ -346,7 +379,7 @@ const Hero = () => {
             {/* Micro Terminal Bar */}
             <div className="hero-card-terminal-bar">
               <span className="terminal-dot green" aria-hidden="true" />
-              <span className="terminal-text">ga@dev:~$ // full-stack: ready</span>
+              <span className="terminal-text">{t("hero.positioning")}</span>
             </div>
           </motion.div>
         </motion.div>
