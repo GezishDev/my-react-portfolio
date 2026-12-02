@@ -3,6 +3,8 @@ import { FiMenu, FiX, FiGithub, FiDownload, FiSun, FiMoon } from "react-icons/fi
 import Flag from "react-flagkit";
 import { useTheme } from "../context/ThemeContext";
 import { useTranslation, languages } from "../context/LanguageContext";
+import lightLogo from "../assets/GA_light_theme_G_espresso.png";
+import darkLogo from "../assets/GA_dark_theme_G_espresso.png";
 import "../styles/Navbar.css";
 
 const desktopNavLinks = [
@@ -119,9 +121,13 @@ const Navbar = () => {
       <div className="container navbar-container">
         {/* Brand / Monogram */}
         <a href="#home" className="navbar-logo" aria-label="Gezahegn Abera Home" onClick={closeMenu}>
-          <span className="logo-symbol">&lt;</span>
-          <span className="logo-text">GA</span>
-          <span className="logo-symbol">/&gt;</span>
+          <img
+            src={darkMode ? darkLogo : lightLogo}
+            alt="GA"
+            width="994"
+            height="516"
+            className="navbar-logo-img"
+          />
         </a>
 
         {/* Desktop Navigation */}

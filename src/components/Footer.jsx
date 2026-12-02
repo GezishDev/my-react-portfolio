@@ -1,8 +1,12 @@
 import { FiGithub, FiMail, FiArrowUp } from "react-icons/fi";
+import { useTheme } from "../context/ThemeContext";
 import { useTranslation } from "../context/LanguageContext";
+import lightLogo from "../assets/GA_light_theme_G_espresso.png";
+import darkLogo from "../assets/GA_dark_theme_G_espresso.png";
 import "../styles/Footer.css";
 
 const Footer = () => {
+  const { darkMode } = useTheme();
   const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
@@ -16,9 +20,13 @@ const Footer = () => {
         <div className="footer-top">
           <div className="footer-brand">
             <a href="#home" className="footer-logo" aria-label="Gezahegn Abera Home">
-              <span className="logo-symbol">&lt;</span>
-              <span className="logo-text">GA</span>
-              <span className="logo-symbol">/&gt;</span>
+              <img
+                src={darkMode ? darkLogo : lightLogo}
+                alt="GA"
+                width="994"
+                height="516"
+                className="footer-logo-img"
+              />
             </a>
             <p className="footer-tagline">
               {t("footer.tagline")}

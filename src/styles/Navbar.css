@@ -31,14 +31,18 @@
 .navbar-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.125rem;
-  font-family: var(--font-mono);
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  flex-shrink: 0;
   text-decoration: none;
-  letter-spacing: -0.03em;
-  transition: color var(--transition-fast);
+  padding: 0.25rem 0;
+  transition: opacity var(--transition-fast);
+}
+
+.navbar-logo-img {
+  display: block;
+  height: 32px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .logo-symbol {
@@ -47,7 +51,7 @@
 }
 
 .navbar-logo:hover {
-  color: #FFFFFF;
+  opacity: 0.9;
 }
 
 /* Desktop Navigation */
@@ -525,8 +529,8 @@ body.light .mobile-action-secondary:hover {
     gap: 0.5rem;
   }
 
-  .navbar-logo {
-    font-size: 1.05rem;
+  .navbar-logo-img {
+    height: 28px;
   }
 
   .lang-toggle-btn {
@@ -558,8 +562,8 @@ body.light .mobile-action-secondary:hover {
     gap: 0.35rem;
   }
 
-  .navbar-logo {
-    font-size: 0.95rem;
+  .navbar-logo-img {
+    height: 24px;
   }
 
   .lang-name-text {
