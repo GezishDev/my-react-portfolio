@@ -73,8 +73,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent-violet-soft);
-  color: var(--accent-violet);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
   border: 1px solid var(--border-accent);
   border-radius: var(--radius-md);
   font-size: 1.125rem;

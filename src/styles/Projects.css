@@ -63,7 +63,7 @@ body.light .project-card:hover {
 }
 
 .clickable-media:focus-visible {
-  outline: 2px solid var(--accent-violet);
+  outline: 2px solid var(--accent-primary);
   outline-offset: -2px;
 }
 
@@ -84,7 +84,7 @@ body.light .project-card:hover {
 .project-media-hover-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(11, 11, 15, 0.65);
+  background: rgba(18, 15, 14, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,7 +96,7 @@ body.light .project-card:hover {
 
 [data-theme="light"] .project-media-hover-overlay,
 body.light .project-media-hover-overlay {
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(245, 240, 231, 0.72);
 }
 
 .project-card:hover .project-media-hover-overlay {
@@ -108,7 +108,7 @@ body.light .project-media-hover-overlay {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: rgba(18, 18, 23, 0.9);
+  background: rgba(33, 26, 23, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-accent);
@@ -125,8 +125,8 @@ body.light .project-media-hover-overlay {
 
 [data-theme="light"] .hover-overlay-pill,
 body.light .hover-overlay-pill {
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(252, 249, 244, 0.96);
+  box-shadow: 0 8px 20px rgba(58, 33, 24, 0.12);
 }
 
 .project-card:hover .hover-overlay-pill {
@@ -134,7 +134,7 @@ body.light .hover-overlay-pill {
 }
 
 .hover-pill-icon {
-  color: var(--accent-violet);
+  color: var(--accent-primary);
   font-size: 0.875rem;
 }
 
@@ -218,8 +218,8 @@ body.light .hover-overlay-pill {
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent-violet);
-  background: var(--accent-violet-soft);
+  color: var(--accent-primary);
+  background: var(--accent-soft);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-accent);
@@ -238,12 +238,12 @@ body.light .hover-overlay-pill {
 }
 
 .project-live-link:hover {
-  color: #FFFFFF;
+  color: var(--accent-hover);
 }
 
 [data-theme="light"] .project-live-link:hover,
 body.light .project-live-link:hover {
-  color: var(--accent-violet);
+  color: var(--accent-primary);
 }
 
 .project-title {
@@ -319,15 +319,15 @@ body.light .project-live-link:hover {
 }
 
 .btn-case-study:hover {
-  background: var(--accent-violet-soft);
+  background: var(--accent-soft);
   border-color: var(--border-accent);
-  color: #FFFFFF;
+  color: var(--text-primary);
   transform: translateY(-1px);
 }
 
 [data-theme="light"] .btn-case-study:hover,
 body.light .btn-case-study:hover {
-  color: var(--accent-violet);
+  color: var(--accent-hover);
 }
 
 .btn-live-text-link {
@@ -343,7 +343,7 @@ body.light .btn-case-study:hover {
 }
 
 .btn-live-text-link:hover {
-  color: var(--accent-violet);
+  color: var(--accent-primary);
 }
 
 /* --------------------------------------------------------------------------
@@ -513,7 +513,7 @@ body.light .project-modal-container {
 }
 
 .breakdown-icon {
-  color: var(--accent-violet);
+  color: var(--accent-primary);
   font-size: 0.9375rem;
   flex-shrink: 0;
 }
@@ -582,8 +582,9 @@ body.light .project-modal-container {
 .modal-btn-live {
   padding: 0.65rem 1.35rem;
   font-size: 0.875rem;
-  background: var(--accent-violet);
-  color: #FFFFFF;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border);
 }
 
 .modal-btn-github {

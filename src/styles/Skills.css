@@ -68,7 +68,7 @@
 
 .skill-icon {
   font-size: 1.125rem;
-  color: var(--accent-violet);
+  color: var(--accent-primary);
   display: inline-flex;
   align-items: center;
 }
@@ -83,7 +83,7 @@
 /* Currently Learning Card */
 .learning-banner {
   padding: 2rem;
-  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(139, 92, 246, 0.05) 100%);
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(177, 138, 106, 0.06) 100%);
   border: 1px solid var(--border-accent);
 }
 
@@ -133,7 +133,7 @@
 
 .learning-item-icon {
   font-size: 1.75rem;
-  color: var(--accent-violet);
+  color: var(--accent-primary);
   display: flex;
   align-items: center;
   gap: 0.25rem;

@@ -18,6 +18,10 @@ export const ThemeProvider = ({ children }) => {
       document.body.classList.remove("dark");
     }
     localStorage.setItem("portfolio_theme", theme);
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute("content", theme === "dark" ? "#211A17" : "#F5F0E7");
+    }
   }, [theme]);
 
   const toggleTheme = () => {

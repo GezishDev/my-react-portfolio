@@ -39,7 +39,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  color: var(--accent-violet);
+  color: var(--accent-primary);
   font-size: 1.125rem;
 }
 
@@ -86,7 +86,7 @@
 .timeline-org {
   font-family: var(--font-body);
   font-size: 0.875rem;
-  color: var(--accent-violet);
+  color: var(--accent-primary);
   margin-top: 0.125rem;
 }
 
@@ -130,7 +130,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background-color: var(--accent-violet);
+  background-color: var(--accent-primary);
 }
 
 @media (max-width: 480px) {

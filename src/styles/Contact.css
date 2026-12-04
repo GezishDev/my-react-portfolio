@@ -110,7 +110,7 @@
 }
 
 .channel-value:hover {
-  color: var(--accent-violet);
+  color: var(--accent-primary);
 }
 
 .channel-actions {
@@ -239,7 +239,7 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: var(--accent-violet);
+  border-color: var(--accent-primary);
 }
 
 .modal-form-actions {

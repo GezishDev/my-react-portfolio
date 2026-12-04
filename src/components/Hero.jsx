@@ -43,13 +43,13 @@ const Hero = () => {
 
   const [prevLanguage, setPrevLanguage] = useState(language);
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(() => phrases[0]?.length || 0);
   const [isDeleting, setIsDeleting] = useState(false);
 
   if (language !== prevLanguage) {
     setPrevLanguage(language);
     setPhraseIndex(0);
-    setCharIndex(0);
+    setCharIndex(phrases[0]?.length || 0);
     setIsDeleting(false);
   }
 
@@ -62,13 +62,13 @@ const Hero = () => {
   useEffect(() => {
     if (prefersReducedMotion || !activePhrase) return;
 
-    let delay = 65;
+    let delay = 58;
     if (!isDeleting && clampedCharIndex >= activePhrase.length) {
-      delay = 1650;
+      delay = 2200;
     } else if (isDeleting && clampedCharIndex > 0) {
-      delay = 36;
+      delay = 32;
     } else if (isDeleting && clampedCharIndex === 0) {
-      delay = 320;
+      delay = 110;
     }
 
     const timer = window.setTimeout(() => {

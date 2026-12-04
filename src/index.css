@@ -1,42 +1,57 @@
 /* ==========================================================================
-   GEZAHEGN ABERA PORTFOLIO — DESIGN SYSTEM
-   Theme: Charcoal Base + Single Violet Accent + Sparing Red Accent
+   GEZAHEGN ABERA PORTFOLIO — GA BRAND DESIGN SYSTEM
+   Palette: Espresso (#3A2118) · Warm Beige (#E8DCC8) · Soft Ivory (#F5F0E7)
+            Deep Charcoal (#211A17) · Muted Bronze (#B18A6A)
    WCAG AA Contrast Compliant | Mobile-First Responsive System
    ========================================================================== */
 
 :root {
-  /* Surface & Background Tokens */
-  --bg-base: #0B0B0F;
-  --bg-surface: #121217;
-  --bg-card: #16161F;
-  --bg-card-hover: #1D1D28;
-  --bg-elevated: #222230;
+  /* GA Official Brand Primitives */
+  --brand-espresso: #3A2118;
+  --brand-beige: #E8DCC8;
+  --brand-ivory: #F5F0E7;
+  --brand-charcoal: #211A17;
+  --brand-bronze: #B18A6A;
+
+  /* Surface & Background Tokens (Dark Theme) */
+  --bg-base: #120F0E;
+  --bg-surface: #181311;
+  --bg-card: #211A17;
+  --bg-card-hover: #2A211E;
+  --bg-elevated: #312622;
 
   /* Border Tokens */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.14);
-  --border-accent: rgba(139, 92, 246, 0.35);
-  --border-accent-strong: #8B5CF6;
+  --border-subtle: rgba(232, 220, 200, 0.09);
+  --border-medium: rgba(232, 220, 200, 0.16);
+  --border-accent: rgba(177, 138, 106, 0.36);
+  --border-accent-strong: #B18A6A;
 
   /* Typography Colors */
-  --text-primary: #F3F3F7;
-  --text-secondary: #A0A0AD;
-  --text-muted: #6E6E7D;
-  --text-inverse: #0B0B0F;
+  --text-primary: #F5F0E7;
+  --text-secondary: #B9ADA2;
+  --text-muted: #8D8177;
+  --text-inverse: #211A17;
 
-  /* Primary Violet Accent */
-  --accent-violet: #8B5CF6;
-  --accent-violet-hover: #9E75FF;
-  --accent-violet-soft: rgba(139, 92, 246, 0.12);
-  --accent-violet-glow: rgba(139, 92, 246, 0.25);
+  /* GA Brand Accent Tokens */
+  --accent-primary: #B18A6A;
+  --accent-hover: #E8DCC8;
+  --accent-soft: rgba(177, 138, 106, 0.14);
+  --accent-glow: rgba(177, 138, 106, 0.25);
 
-  /* Status Tokens */
+  /* Primary Button Tokens */
+  --btn-primary-bg: #3A2118;
+  --btn-primary-hover: #4C2B20;
+  --btn-primary-text: #F5F0E7;
+  --btn-primary-border: rgba(177, 138, 106, 0.45);
+  --btn-primary-shadow: rgba(58, 33, 24, 0.45);
+
+  /* Status Tokens (Green reserved for availability & success) */
   --status-red: #EF4444;
   --status-red-soft: rgba(239, 68, 68, 0.12);
   --status-live: #10B981;
   --status-live-soft: rgba(16, 185, 129, 0.12);
-  --status-amber: #F59E0B;
-  --status-amber-soft: rgba(245, 158, 11, 0.12);
+  --status-amber: #D49B54;
+  --status-amber-soft: rgba(212, 155, 84, 0.14);
 
   /* Typography Scales */
   --font-display: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -57,29 +72,40 @@
 
 [data-theme="light"], body.light {
   /* Light Theme Surface & Background Tokens */
-  --bg-base: #F8F9FC;
-  --bg-surface: #FFFFFF;
-  --bg-card: #FFFFFF;
-  --bg-card-hover: #F1F3F9;
-  --bg-elevated: #E8EBF3;
+  --bg-base: #F5F0E7;
+  --bg-surface: #FAF7F2;
+  --bg-card: #FCF9F4;
+  --bg-card-hover: #EFE7DA;
+  --bg-elevated: #E8DCC8;
 
   /* Light Border Tokens */
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-medium: rgba(0, 0, 0, 0.16);
-  --border-accent: rgba(124, 58, 237, 0.35);
-  --border-accent-strong: #7C3AED;
+  --border-subtle: rgba(58, 33, 24, 0.10);
+  --border-medium: rgba(58, 33, 24, 0.18);
+  --border-accent: rgba(135, 91, 59, 0.38);
+  --border-accent-strong: #875B3B;
 
   /* Light Typography Colors */
-  --text-primary: #111827;
-  --text-secondary: #4B5563;
-  --text-muted: #6B7280;
-  --text-inverse: #FFFFFF;
+  --text-primary: #211A17;
+  --text-secondary: #584D46;
+  --text-muted: #766960;
+  --text-inverse: #F5F0E7;
 
-  /* Primary Violet Accent */
-  --accent-violet: #7C3AED;
-  --accent-violet-hover: #6D28D9;
-  --accent-violet-soft: rgba(124, 58, 237, 0.10);
-  --accent-violet-glow: rgba(124, 58, 237, 0.20);
+  /* GA Brand Accent Tokens (Espresso & Darker Bronze for light contrast) */
+  --accent-primary: #875B3B;
+  --accent-hover: #3A2118;
+  --accent-soft: rgba(177, 138, 106, 0.16);
+  --accent-glow: rgba(58, 33, 24, 0.16);
+
+  /* Primary Button Tokens */
+  --btn-primary-bg: #3A2118;
+  --btn-primary-hover: #211A17;
+  --btn-primary-text: #F5F0E7;
+  --btn-primary-border: #3A2118;
+  --btn-primary-shadow: rgba(58, 33, 24, 0.22);
+
+  /* Adjusted Warm Amber for Light Surfaces */
+  --status-amber: #9A6623;
+  --status-amber-soft: rgba(177, 138, 106, 0.18);
 }
 
 /* Reset & Base Rules */
@@ -115,11 +141,19 @@ body {
   background-color: var(--bg-base);
   color: var(--text-primary);
   background-image: 
-    radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.07) 0%, transparent 60%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    radial-gradient(circle at 50% 0%, rgba(177, 138, 106, 0.07) 0%, transparent 60%),
+    linear-gradient(to right, rgba(232, 220, 200, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 220, 200, 0.022) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
   background-position: top center, 0 0, 0 0;
+}
+
+[data-theme="light"] body,
+body.light {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(177, 138, 106, 0.08) 0%, transparent 60%),
+    linear-gradient(to right, rgba(58, 33, 24, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(58, 33, 24, 0.03) 1px, transparent 1px);
 }
 
 #root, main {
@@ -135,7 +169,7 @@ img, svg, video, canvas {
 
 /* Accessibility: Focus & Skip Link */
 :focus-visible {
-  outline: 2px solid var(--accent-violet);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
@@ -144,8 +178,9 @@ img, svg, video, canvas {
   position: absolute;
   top: -60px;
   left: 20px;
-  background: var(--accent-violet);
-  color: #fff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border);
   padding: 10px 18px;
   font-size: 0.875rem;
   font-family: var(--font-mono);
@@ -221,7 +256,7 @@ section {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-violet);
+  color: var(--accent-primary);
   margin-bottom: 0.75rem;
 }
 
@@ -275,12 +310,12 @@ section {
 .status-chip.progress {
   background: var(--status-amber-soft);
   color: var(--status-amber);
-  border-color: rgba(245, 158, 11, 0.3);
+  border-color: rgba(177, 138, 106, 0.35);
 }
 
 .status-chip.learning, .status-chip.coursework {
-  background: var(--accent-violet-soft);
-  color: var(--accent-violet);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
   border-color: var(--border-accent);
 }
 
@@ -319,13 +354,15 @@ section {
 }
 
 .btn-primary {
-  background: var(--accent-violet);
-  color: #FFFFFF;
-  box-shadow: 0 4px 14px var(--accent-violet-glow);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-border);
+  box-shadow: 0 4px 14px var(--btn-primary-shadow);
 }
 
 .btn-primary:hover {
-  background: var(--accent-violet-hover);
+  background: var(--btn-primary-hover);
+  border-color: var(--border-accent-strong);
   transform: translateY(-1px);
 }
 
@@ -336,9 +373,9 @@ section {
 }
 
 .btn-secondary:hover {
-  background: var(--bg-card);
+  background: var(--bg-card-hover);
   border-color: var(--border-accent);
-  color: #FFFFFF;
+  color: var(--text-primary);
   transform: translateY(-1px);
 }
 

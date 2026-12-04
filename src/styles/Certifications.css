@@ -11,8 +11,8 @@
   position: relative;
   background: linear-gradient(
     135deg,
-    rgba(139, 92, 246, 0.1) 0%,
-    rgba(245, 158, 11, 0.06) 45%,
+    rgba(177, 138, 106, 0.11) 0%,
+    rgba(212, 155, 84, 0.06) 45%,
     var(--bg-card) 100%
   );
   border: 1px solid var(--border-accent);
@@ -27,18 +27,18 @@
 .achievement-feature-card:hover {
   border-color: var(--border-accent-strong);
   transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(139, 92, 246, 0.14);
+  box-shadow: 0 14px 36px rgba(177, 138, 106, 0.16);
 }
 
 [data-theme="light"] .achievement-feature-card,
 body.light .achievement-feature-card {
   background: linear-gradient(
     135deg,
-    rgba(124, 58, 237, 0.07) 0%,
-    rgba(245, 158, 11, 0.05) 45%,
-    #FFFFFF 100%
+    rgba(177, 138, 106, 0.10) 0%,
+    rgba(232, 220, 200, 0.25) 45%,
+    #FCF9F4 100%
   );
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 24px rgba(58, 33, 24, 0.05);
 }
 
 .achievement-feature-glow {
@@ -76,7 +76,7 @@ body.light .achievement-feature-card {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--status-amber-soft) 0%, var(--accent-violet-soft) 100%);
+  background: linear-gradient(135deg, var(--status-amber-soft) 0%, var(--accent-soft) 100%);
   border: 1px solid rgba(245, 158, 11, 0.35);
   border-radius: var(--radius-md);
   flex-shrink: 0;
@@ -163,7 +163,7 @@ body.light .achievement-feature-card {
 }
 
 .achievement-detail-icon {
-  color: var(--accent-violet);
+  color: var(--accent-primary);
   font-size: 0.85rem;
   flex-shrink: 0;
 }
@@ -178,7 +178,7 @@ body.light .achievement-feature-card {
 }
 
 .achievement-project-name {
-  color: var(--accent-violet);
+  color: var(--accent-primary);
 }
 
 .achievement-cta-group {
@@ -195,7 +195,7 @@ body.light .achievement-feature-card {
   gap: 0.5rem;
   padding: 0.78rem 1.375rem;
   border-color: var(--border-accent);
-  background: var(--accent-violet-soft);
+  background: var(--accent-soft);
   color: var(--text-primary);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -203,9 +203,9 @@ body.light .achievement-feature-card {
 }
 
 .achievement-cert-btn:hover {
-  background: var(--accent-violet);
-  border-color: var(--accent-violet);
-  color: #FFFFFF;
+  background: var(--btn-primary-bg);
+  border-color: var(--border-accent-strong);
+  color: var(--btn-primary-text);
 }
 
 .achievement-cert-btn:hover .btn-icon-ext {
@@ -217,7 +217,7 @@ body.light .achievement-feature-card {
    ========================================================================== */
 .credly-banner-card {
   position: relative;
-  background: linear-gradient(135deg, rgba(255, 107, 0, 0.08) 0%, rgba(139, 92, 246, 0.07) 50%, var(--bg-card) 100%);
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.08) 0%, rgba(177, 138, 106, 0.08) 50%, var(--bg-card) 100%);
   border: 1px solid rgba(255, 107, 0, 0.28);
   border-radius: var(--radius-lg);
   padding: 2rem 2.25rem;
@@ -235,9 +235,9 @@ body.light .achievement-feature-card {
 
 [data-theme="light"] .credly-banner-card,
 body.light .credly-banner-card {
-  background: linear-gradient(135deg, rgba(255, 107, 0, 0.06) 0%, rgba(124, 58, 237, 0.05) 50%, #FFFFFF 100%);
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.06) 0%, rgba(177, 138, 106, 0.08) 50%, #FCF9F4 100%);
   border: 1px solid rgba(255, 107, 0, 0.22);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 24px rgba(58, 33, 24, 0.05);
 }
 
 .credly-banner-glow {
@@ -469,7 +469,7 @@ body.light .credly-banner-card {
 
 .cert-icon-decor {
   font-size: 1.125rem;
-  color: var(--accent-violet);
+  color: var(--accent-primary);
 }
 
 .cert-name {
@@ -500,13 +500,13 @@ body.light .credly-banner-card {
   font-family: var(--font-body);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--accent-violet);
+  color: var(--accent-primary);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 .cert-doc-link:hover {
-  color: var(--accent-violet-hover);
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
