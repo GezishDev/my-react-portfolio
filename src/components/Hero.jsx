@@ -23,11 +23,13 @@ import profileImg from "../assets/profile.jpg";
 import "../styles/Hero.css";
 
 const Hero = () => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
   const cardRef = useRef(null);
 
   const prefix = t("hero.headline_prefix");
+  const rawSuffix = t("hero.headline_suffix");
+  const suffix = rawSuffix && rawSuffix !== "hero.headline_suffix" ? rawSuffix : "";
   const typed1 = t("hero.typed_1");
   const typed2 = t("hero.typed_2");
   const typed3 = t("hero.typed_3");
@@ -39,9 +41,17 @@ const Hero = () => {
     [typed1, typed2, typed3, typed4, typed5]
   );
 
+  const [prevLanguage, setPrevLanguage] = useState(language);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  if (language !== prevLanguage) {
+    setPrevLanguage(language);
+    setPhraseIndex(0);
+    setCharIndex(0);
+    setIsDeleting(false);
+  }
 
   const activePhrase = phrases[phraseIndex % phrases.length] || "";
   const clampedCharIndex = Math.min(charIndex, activePhrase.length);
@@ -112,11 +122,20 @@ const Hero = () => {
     const centerY = rect.top + rect.height / 2;
     mouseX.set(e.clientX - centerX);
     mouseY.set(e.clientY - centerY);
+
+    const glareX = ((e.clientX - rect.left) / rect.width) * 100;
+    const glareY = ((e.clientY - rect.top) / rect.height) * 100;
+    cardRef.current.style.setProperty("--glare-x", `${glareX.toFixed(1)}%`);
+    cardRef.current.style.setProperty("--glare-y", `${glareY.toFixed(1)}%`);
   };
 
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
+    if (cardRef.current) {
+      cardRef.current.style.setProperty("--glare-x", "50%");
+      cardRef.current.style.setProperty("--glare-y", "35%");
+    }
   };
 
   // Coordinated entrance animation sequences
@@ -187,18 +206,22 @@ const Hero = () => {
 
           {/* Headline with Continuous Typewriter Animation */}
           <motion.h1 className="hero-headline" variants={itemVariants}>
-            <span className="sr-only">{`${prefix} ${phrases[0]}`}</span>
+            <span className="sr-only">
+              {[prefix, phrases[0], suffix].filter(Boolean).join(" ")}
+            </span>
             <span className="headline-visual" aria-hidden="true">
               <span className="headline-lead">{prefix}</span>
               <span className="headline-typed-slot">
                 {phrases.map((phrase, idx) => (
                   <span key={idx} className="headline-typed-sizer">
                     {phrase}
+                    {suffix ? ` ${suffix}` : ""}
                   </span>
                 ))}
                 <span className="headline-typed-live">
                   <span className="headline-accent">{displayedText}</span>
                   {!prefersReducedMotion && <span className="typewriter-cursor" />}
+                  {suffix && <span className="headline-suffix">{` ${suffix}`}</span>}
                 </span>
               </span>
             </span>
@@ -243,7 +266,7 @@ const Hero = () => {
               <FiArrowRight className="btn-icon-shift" aria-hidden="true" />
             </a>
             <a href="#contact" className="btn btn-secondary hero-btn-secondary">
-              <FiMail aria-hidden="true" />
+              <FiMail className="btn-icon-mail" aria-hidden="true" />
               <span>{t("hero.contact_me")}</span>
             </a>
             <a
@@ -252,7 +275,7 @@ const Hero = () => {
               className="btn btn-secondary hero-btn-cv"
               aria-label={t("hero.download_cv")}
             >
-              <FiDownload aria-hidden="true" />
+              <FiDownload className="btn-icon-download" aria-hidden="true" />
               <span>{t("hero.download_cv")}</span>
             </a>
           </motion.div>
@@ -312,7 +335,7 @@ const Hero = () => {
               <FiTerminal aria-hidden="true" />
             </span>
             <div className="float-chip-body">
-              <span className="float-chip-title">APIs & Backend</span>
+              <span className="float-chip-title">{t("hero.chip_api_title")}</span>
               <span className="float-chip-sub">FastAPI · REST · Postgres</span>
             </div>
           </div>
@@ -323,7 +346,7 @@ const Hero = () => {
               <FiShield aria-hidden="true" />
             </span>
             <div className="float-chip-body">
-              <span className="float-chip-title">Systems Foundation</span>
+              <span className="float-chip-title">{t("hero.chip_sys_title")}</span>
               <span className="float-chip-sub">Linux · Networks · AppSec</span>
             </div>
           </div>
@@ -388,7 +411,7 @@ const Hero = () => {
       {/* Subtle Bottom Scroll Cue */}
       <div className="hero-scroll-wrapper">
         <a href="#work" className="hero-scroll-cue" aria-label="Scroll to projects">
-          <span className="scroll-cue-text">EXPLORE WORK</span>
+          <span className="scroll-cue-text">{t("hero.scroll_cue")}</span>
           <span className="scroll-cue-mouse" aria-hidden="true">
             <span className="scroll-cue-dot" />
           </span>

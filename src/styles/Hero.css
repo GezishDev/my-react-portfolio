@@ -302,6 +302,10 @@ body.light .headline-accent {
   text-shadow: none;
 }
 
+.headline-suffix {
+  color: var(--text-primary);
+}
+
 .typewriter-cursor {
   position: relative;
   display: inline-block;
@@ -348,8 +352,8 @@ body.light .headline-accent {
 .hero-meta-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.875rem;
-  padding: 1.125rem 1.25rem;
+  gap: 0.625rem;
+  padding: 0.75rem 0.875rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -368,7 +372,7 @@ body.light .hero-meta-grid {
 @media (min-width: 640px) {
   .hero-meta-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.125rem;
+    gap: 0.75rem;
   }
 }
 
@@ -377,10 +381,32 @@ body.light .hero-meta-grid {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
 }
 
+[data-theme="light"] .hero-meta-grid:hover,
+body.light .hero-meta-grid:hover {
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.08);
+}
+
 .hero-meta-item {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-meta-item:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-subtle);
+    transform: translateY(-1px);
+  }
+
+  .hero-meta-item:hover .meta-icon {
+    transform: scale(1.12);
+    color: var(--accent-violet-hover);
+  }
 }
 
 .meta-header {
@@ -393,6 +419,7 @@ body.light .hero-meta-grid {
   color: var(--accent-violet);
   font-size: 0.875rem;
   flex-shrink: 0;
+  transition: transform var(--transition-fast), color var(--transition-fast);
 }
 
 .meta-label {
@@ -430,22 +457,56 @@ body.light .hero-meta-grid {
   box-shadow: 0 4px 18px var(--accent-violet-glow);
 }
 
+.hero-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hero-btn-primary:hover::after {
+  left: 140%;
+}
+
 .hero-btn-primary:hover {
   background: linear-gradient(135deg, var(--accent-violet-hover) 0%, #8B5CF6 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.42);
+  box-shadow: 0 8px 26px rgba(139, 92, 246, 0.45);
 }
 
 .hero-btn-primary:active {
   transform: translateY(0);
 }
 
-.btn-icon-shift {
-  transition: transform var(--transition-fast);
+.btn-icon-shift,
+.btn-icon-mail,
+.btn-icon-download {
+  transition: transform var(--transition-fast), color var(--transition-fast);
 }
 
 .hero-btn-primary:hover .btn-icon-shift {
   transform: translateX(4px);
+}
+
+.hero-btn-secondary:hover .btn-icon-mail {
+  transform: translateY(-1px) rotate(-6deg);
+  color: var(--accent-violet);
+}
+
+.hero-btn-cv:hover .btn-icon-download {
+  transform: translateY(2px);
+  color: var(--accent-violet);
 }
 
 .hero-btn-secondary,
@@ -497,7 +558,13 @@ body.light .hero-btn-cv:hover {
   align-items: center;
   justify-content: center;
   z-index: 1;
+  opacity: 0.78;
+  transition: opacity var(--transition-normal);
   animation: orbitRotate 80s linear infinite;
+}
+
+.hero-media-wrapper:hover .centerpiece-orbit-frame {
+  opacity: 1;
 }
 
 .centerpiece-orbit-svg {
@@ -569,8 +636,15 @@ body.light .hero-float-chip {
 }
 
 .hero-float-chip:hover {
-  border-color: var(--border-accent);
-  box-shadow: 0 14px 34px var(--accent-violet-glow);
+  border-color: var(--border-accent-strong);
+  box-shadow: 0 16px 36px var(--accent-violet-glow);
+  animation-play-state: paused;
+}
+
+.hero-float-chip:hover .float-chip-icon {
+  background: var(--accent-violet);
+  color: #FFFFFF;
+  transform: scale(1.06);
 }
 
 .float-chip-icon {
@@ -584,6 +658,7 @@ body.light .hero-float-chip {
   color: var(--accent-violet);
   font-size: 1.05rem;
   flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .float-chip-body {
@@ -627,15 +702,37 @@ body.light .hero-float-chip {
 
 .hero-media-card:hover {
   border-color: var(--border-accent);
-  box-shadow: 0 26px 56px var(--accent-violet-glow);
+  box-shadow: 0 28px 60px var(--accent-violet-glow);
 }
 
 .hero-card-glare {
   position: absolute;
   inset: 0;
   border-radius: var(--radius-lg);
+  background: radial-gradient(
+    260px circle at var(--glare-x, 50%) var(--glare-y, 35%),
+    rgba(139, 92, 246, 0.16),
+    rgba(255, 255, 255, 0.06) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
   pointer-events: none;
   z-index: 6;
+}
+
+.hero-media-card:hover .hero-card-glare {
+  opacity: 1;
+}
+
+[data-theme="light"] .hero-card-glare,
+body.light .hero-card-glare {
+  background: radial-gradient(
+    260px circle at var(--glare-x, 50%) var(--glare-y, 35%),
+    rgba(124, 58, 237, 0.12),
+    rgba(255, 255, 255, 0.28) 42%,
+    transparent 72%
+  );
 }
 
 .hero-media-inner {
@@ -658,7 +755,7 @@ body.light .hero-float-chip {
 }
 
 .hero-media-card:hover .hero-avatar {
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .hero-avatar-overlay {
@@ -750,6 +847,12 @@ body.light .hero-float-chip {
   font-size: 0.6875rem;
   line-height: 1.4;
   color: var(--text-muted);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-media-card:hover .hero-card-terminal-bar {
+  border-color: var(--border-accent);
+  color: var(--text-secondary);
 }
 
 .terminal-dot.green {
@@ -789,6 +892,15 @@ body.light .hero-float-chip {
   color: var(--accent-violet);
 }
 
+.hero-scroll-cue:hover .scroll-cue-mouse {
+  transform: translateY(2px);
+}
+
+.hero-scroll-cue:hover .scroll-cue-chevron {
+  animation-play-state: paused;
+  transform: translateY(3px);
+}
+
 .scroll-cue-mouse {
   width: 18px;
   height: 28px;
@@ -797,6 +909,7 @@ body.light .hero-float-chip {
   display: flex;
   justify-content: center;
   padding-top: 4px;
+  transition: transform var(--transition-fast);
 }
 
 .scroll-cue-dot {

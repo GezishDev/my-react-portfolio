@@ -21,7 +21,7 @@ export const LanguageProvider = ({ children }) => {
   });
 
   const t = (key) => {
-    return translations[language]?.[key] || translations["en"]?.[key] || key;
+    return translations[language]?.[key] ?? translations["en"]?.[key] ?? key;
   };
 
   const changeLanguage = (lang) => {

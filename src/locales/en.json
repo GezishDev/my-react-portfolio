@@ -15,6 +15,7 @@
   "hero.eyebrow": "FULL-STACK DEVELOPER · BACKEND & WEB ENGINEERING",
   "hero.status": "Open to Opportunities",
   "hero.headline_prefix": "I build",
+  "hero.headline_suffix": "",
   "hero.typed_1": "digital experiences.",
   "hero.typed_2": "reliable backend systems.",
   "hero.typed_3": "modern web applications.",
@@ -32,6 +33,9 @@
   "hero.download_cv": "Download CV (PDF)",
   "hero.role_card": "Full-Stack Developer",
   "hero.positioning": "Backend-Focused · Networking & Cybersecurity Enthusiast",
+  "hero.chip_api_title": "APIs & Backend",
+  "hero.chip_sys_title": "Systems Foundation",
+  "hero.scroll_cue": "EXPLORE WORK",
   "hero.location": "Addis Ababa, Ethiopia",
 
   "projects.eyebrow": "// 01. SELECTED WORK",
